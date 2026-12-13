@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-14T00:56:09",
+  "corpus": {
+    "documents": 5,
+    "chunks": 43,
+    "questions": 64,
+    "answerable": 54,
+    "unanswerable": 10
+  },
+  "retrieval": {
+    "hit@1": 0.8333,
+    "hit@3": 0.963,
+    "hit@5": 0.963,
+    "mrr": 0.8981,
+    "recall@4": 0.963,
+    "precision@4": 0.2407
+  },
+  "answers": {
+    "term_coverage": 0.8519,
+    "citation_accuracy": 0.8333,
+    "sentence_support": 1.0,
+    "unsupported_sentences": 0,
+    "unsupported_numbers": 0,
+    "false_abstentions": 2
+  },
+  "abstention": {
+    "questions": 10,
+    "correct": 0,
+    "rate": 0.0
+  },
+  "latency_ms": {
+    "median": 1.2,
+    "p95": 1.4
+  },
+  "by_category": {
+    "e_invoice": {
+      "questions": 9,
+      "hit@1": 0.778,
+      "term_coverage": 0.778
+    },
+    "hr": {
+      "questions": 13,
+      "hit@1": 0.692,
+      "term_coverage": 0.692
+    },
+    "products": {
+      "questions": 10,
+      "hit@1": 0.8,
+      "term_coverage": 0.9
+    },
+    "purchasing": {
+      "questions": 13,
+      "hit@1": 1.0,
+      "term_coverage": 1.0
+    },
+    "service": {
+      "questions": 9,
+      "hit@1": 0.889,
+      "term_coverage": 0.889
+    }
+  },
+  "failures": [
+    {
+      "id": "q01",
+      "question": "كام يوم إجازة سنوية؟",
+      "why": "wrong facts",
+      "top_source": "hr_policy_ar › الإجازة المرضية"
+    },
+    {
+      "id": "q04",
+      "question": "لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟",
+      "why": "wrong facts",
+      "top_source": "hr_policy_ar › إجازة الوضع والأبوة"
+    },
+    {
+      "id": "q12",
+      "question": "لو التأخير اتكرر ثلاث مرات في الشهر إيه اللي يحصل؟",
+      "why": "wrong facts",
+      "top_source": "customer_service_ar › تعويض العميل"
+    },
+    {
+      "id": "q13",
+      "question": "لما أقدم على كورس غالي، لازم ألتزم بإيه؟",
+      "why": "retrieval miss",
+      "top_source": "purchasing_policy_ar › نطاق السياسة"
+    },
+    {
+      "id": "q17",
+      "question": "هل البرامج والاشتراكات قابلة للإرجاع؟",
+      "why": "wrong facts",
+      "top_source": "customer_service_ar › سياسة الإرجاع والاستبدال"
+    },
+    {
+      "id": "q22",
+      "question": "ينفع أقسط الجهاز؟ وكام شهر؟",
+      "why": "retrieval miss",
+      "top_source": "customer_service_ar › دورة الضمان"
+    },
+    {
+      "id": "q37",
+      "question": "وقت الرد على واتساب قد إيه؟",
+      "why": "wrong facts",
+      "top_source": "customer_service_ar › التعامل مع الشكاوى"
+    },
+    {
+      "id": "q46",
+      "question": "الفاتورة لازم تتبعت للمصلحة خلال قد إيه؟",
+      "why": "wrong facts",
+      "top_source": "e_invoice_faq_ar › ما هي الفاتورة الإلكترونية"
+    },
+    {
+      "id": "q54",
+      "question": "لو المستند اترفض من المنظومة أعمل إيه وفي خلال قد إيه؟",
+      "why": "wrong facts",
+      "top_source": "e_invoice_faq_ar › المواعيد الزمنية"
+    }
+  ]
+}

@@ -19,6 +19,10 @@ from .embeddings import EmbedderError, Vector, dot, embedder_from_state, get_emb
 from .normalize import tokenize
 
 RRF_K = 60
+# Weight of the vector ranking when fusing. 1.0 (equal weight) let the TF-IDF
+# branch drag the top answer down on this corpus; eval/compare_retrievers.py
+# measures 1.0 vs 0.5 vs 0.25 and the README records the numbers.
+VECTOR_WEIGHT = 0.5
 BM25_K1 = 1.5
 BM25_B = 0.75
 
@@ -139,7 +143,7 @@ class Retriever:
         bm25_scores = dict(bm25_hits)
         fused: dict[int, float] = {}
         for rank, (idx, _) in enumerate(vector_hits, start=1):
-            fused[idx] = fused.get(idx, 0.0) + 1.0 / (RRF_K + rank)
+            fused[idx] = fused.get(idx, 0.0) + VECTOR_WEIGHT / (RRF_K + rank)
         for rank, (idx, _) in enumerate(bm25_hits, start=1):
             fused[idx] = fused.get(idx, 0.0) + 1.0 / (RRF_K + rank)
 

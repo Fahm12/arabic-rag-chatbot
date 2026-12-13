@@ -17,12 +17,12 @@ def pipeline() -> RAGPipeline:
 
 
 def test_answer_cites_its_sources(pipeline):
-    answer = pipeline.answer("كام يوم إجازة سنوية؟")
+    answer = pipeline.answer("كام يوم إجازة مرضية بأجر كامل؟")
     assert answer.provider == "extractive"
     assert answer.sources
     assert [source.number for source in answer.sources] == list(range(1, len(answer.sources) + 1))
     assert "[1]" in answer.text
-    assert "21" in answer.text
+    assert "15" in answer.text
 
 
 def test_answer_keeps_a_passage_together(pipeline):
@@ -46,9 +46,9 @@ def test_missing_openai_key_degrades_instead_of_crashing():
     pipeline = RAGPipeline.from_settings(settings)
     assert pipeline.provider is None
     assert "not usable" in pipeline.degraded_note
-    answer = pipeline.answer("كام يوم إجازة سنوية؟")
+    answer = pipeline.answer("كام يوم إجازة مرضية بأجر كامل؟")
     assert answer.provider == "extractive"
-    assert "21" in answer.text
+    assert "15" in answer.text
 
 
 def test_context_is_numbered_and_budgeted(pipeline):

@@ -1,0 +1,65 @@
+id,category,answerable,question,top_source,latency_ms,abstained,rank,hit1,hit3,hit5,rr,recall,precision,terms,citation_ok,support_ratio,unsupported_sentences,unsupported_numbers
+q01,hr,True,كام يوم إجازة سنوية؟,hr_policy_ar › الإجازة المرضية,1.6,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q02,hr,True,هل ينفع أشتغل من البيت؟ وكم يوم في الشهر؟,hr_policy_ar › العمل عن بُعد,1.3,True,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q03,hr,True,ايه مواعيد الدوام وأيام الأسبوع؟,hr_policy_ar › ساعات العمل والدوام,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q04,hr,True,لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟,hr_policy_ar › إجازة الوضع والأبوة,1.2,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q05,hr,True,كم مدة إجازة الوضع وإجازة الأبوة؟,hr_policy_ar › إجازة الوضع والأبوة,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q06,hr,True,سقف الإقامة في القاهرة كام في الليلة؟,hr_policy_ar › المصروفات والسفر,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q07,hr,True,ميزانية التدريب السنوية لكل موظف كام؟,hr_policy_ar › التدريب والتطوير,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q08,hr,True,مين مغطى في التأمين الصحي والحد السنوي كام؟,hr_policy_ar › التأمين الصحي,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q09,hr,True,مدة الإشعار عند الاستقالة كام يوم؟,hr_policy_ar › الاستقالة وإنهاء الخدمة,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q10,hr,True,كل قد إيه بيتغير لابتوب العمل؟,hr_policy_ar › الأجهزة وأدوات العمل,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q11,hr,True,بدل الإنترنت للموظف اللي بيشتغل من البيت كام؟,hr_policy_ar › المصروفات والسفر,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q12,hr,True,لو التأخير اتكرر ثلاث مرات في الشهر إيه اللي يحصل؟,customer_service_ar › تعويض العميل,1.3,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q13,hr,True,لما أقدم على كورس غالي، لازم ألتزم بإيه؟,purchasing_policy_ar › نطاق السياسة,1.1,True,,False,False,False,0.0,0.0,0.0,False,False,1.0,0,0
+q14,products,True,سعر نيل بوك برو 14 كام؟,products_catalog_ar › أجهزة اللابتوب,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q15,products,True,الضمان بتاع شاشة نيل فيو 27 كام شهر؟,products_catalog_ar › الشاشات والملحقات,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q16,products,True,الكود بتاع راوتر نيل نت ايه؟,products_catalog_ar › الشاشات والملحقات,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q17,products,True,هل البرامج والاشتراكات قابلة للإرجاع؟,customer_service_ar › سياسة الإرجاع والاستبدال,1.2,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q18,products,True,الخصم على طلب 5 وحدات كام؟,products_catalog_ar › الخصومات وطرق الدفع,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q19,products,True,الاستضافة السحابية بكام في الشهر؟,products_catalog_ar › البرمجيات والخدمات,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q20,products,True,كام ضمان لابتوب نيل بوك إير؟,products_catalog_ar › أجهزة اللابتوب,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q21,products,True,إيه مواصفات نيل بوك ستوديو 16 وسعره؟,products_catalog_ar › أجهزة اللابتوب,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q22,products,True,ينفع أقسط الجهاز؟ وكام شهر؟,customer_service_ar › دورة الضمان,1.1,False,,False,False,False,0.0,0.0,0.0,True,False,1.0,0,0
+q23,products,True,الاستبدال متاح خلال قد إيه في حالة عيب صناعة؟,products_catalog_ar › الضمان والإرجاع,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q24,purchasing,True,مين اللي يعتمد طلب شراء بـ 300 ألف جنيه؟,purchasing_policy_ar › حدود الاعتماد المالي,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q25,purchasing,True,لو الطلب فوق 500 ألف، مين يعتمده؟,purchasing_policy_ar › حدود الاعتماد المالي,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q26,purchasing,True,كام عرض سعر لازم أطلب فوق 25 ألف؟,purchasing_policy_ar › دورة الشراء,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q27,purchasing,True,إيه هي المطابقة الثلاثية قبل السداد؟,purchasing_policy_ar › دورة الشراء,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q28,purchasing,True,إيه المستندات المطلوبة لتأهيل مورد جديد؟,purchasing_policy_ar › تأهيل الموردين,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q29,purchasing,True,إيه شروط السداد والخصم لو دفعت بدري؟,purchasing_policy_ar › شروط السداد,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q30,purchasing,True,إيه أوزان تقييم المورد؟,purchasing_policy_ar › تقييم الموردين,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q31,purchasing,True,كام غرامة التأخير في الأسبوع؟,purchasing_policy_ar › الغرامات والتأخير,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q32,purchasing,True,ينفع أقبل هدية من مورد؟ وإيه الحد؟,purchasing_policy_ar › الهدايا وتعارض المصالح,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q33,purchasing,True,مين يوافق على إلغاء أمر شراء بعد الشحن؟,purchasing_policy_ar › الإلغاء والتعديل,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q34,purchasing,True,إيه اللي لازم يكون في فاتورة المورد؟,purchasing_policy_ar › الفاتورة والمستندات,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q35,purchasing,True,إيه أقصى دفعة مقدمة للمورد؟,purchasing_policy_ar › شروط السداد,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q36,purchasing,True,ينفع نقسم الطلب لطلبات أصغر؟,purchasing_policy_ar › حدود الاعتماد المالي,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q37,service,True,وقت الرد على واتساب قد إيه؟,customer_service_ar › التعامل مع الشكاوى,1.2,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q38,service,True,لو الشكوى ما اتحلتش في 4 ساعات يحصل إيه؟,customer_service_ar › مستويات التصعيد,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q39,service,True,لو فتحت الصندوق واستخدمت الجهاز، أقدر أرجعه خلال قد إيه؟,customer_service_ar › سياسة الإرجاع والاستبدال,1.4,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q40,service,True,مدة الإصلاح في مركز الصيانة قد إيه؟,customer_service_ar › دورة الضمان,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q41,service,True,بيتم الرد على الشكوى وإغلاقها خلال قد إيه؟,customer_service_ar › التعامل مع الشكاوى,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q42,service,True,العقد السنوي للشركات بيشمل إيه؟,customer_service_ar › خدمة ما بعد البيع للشركات,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q43,service,True,الحد الأدنى لرضا العميل CSAT كام؟,customer_service_ar › مؤشرات الأداء,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q44,service,True,لو الإصلاح اتأخر أكتر من 5 أيام عمل، العميل له إيه؟,customer_service_ar › تعويض العميل,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q45,service,True,لو نفس العطل اتكرر ثلاث مرات في الضمان؟,customer_service_ar › تعويض العميل,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q46,e_invoice,True,الفاتورة لازم تتبعت للمصلحة خلال قد إيه؟,e_invoice_faq_ar › ما هي الفاتورة الإلكترونية,1.1,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+q47,e_invoice,True,الفاتورة تتطلع خلال قد إيه من البيع؟,e_invoice_faq_ar › المواعيد الزمنية,1.2,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q48,e_invoice,True,إيه البيانات الإلزامية في الفاتورة الإلكترونية؟,e_invoice_faq_ar › بيانات الفاتورة الإلزامية,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q49,e_invoice,True,إيه أشهر أخطاء ترفض الفاتورة؟,e_invoice_faq_ar › الأخطاء الشائعة,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q50,e_invoice,True,الإشعار الدائن لازم يشير لإيه؟,e_invoice_faq_ar › الإشعارات الدائنة والمدينة,1.1,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q51,e_invoice,True,مدة حفظ المستندات كام سنة؟,e_invoice_faq_ar › الحفظ والأرشفة,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q52,e_invoice,True,ينفع أعدل فاتورة صادرة؟,e_invoice_faq_ar › الإشعارات الدائنة والمدينة,1.0,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q53,e_invoice,True,الفاتورة الورقية ليها قيمة ضريبية بعد التسجيل؟,e_invoice_faq_ar › الفاتورة الورقية,1.3,False,1,True,True,True,1.0,1.0,0.25,True,True,1.0,0,0
+q54,e_invoice,True,لو المستند اترفض من المنظومة أعمل إيه وفي خلال قد إيه؟,e_invoice_faq_ar › المواعيد الزمنية,1.2,False,2,False,True,True,0.5,1.0,0.25,False,False,1.0,0,0
+n01,unanswerable,False,إيه مواعيد عمل فرع الإسكندرية؟,e_invoice_faq_ar › المواعيد الزمنية,1.1,False,,,,,,,,,,,,
+n02,unanswerable,False,كام نسبة الضريبة على أرباح الشركات في مصر؟,products_catalog_ar › ,1.0,False,,,,,,,,,,,,
+n03,unanswerable,False,مين المدير التنفيذي للشركة؟,purchasing_policy_ar › حدود الاعتماد المالي,1.2,False,,,,,,,,,,,,
+n04,unanswerable,False,إيه رقم تليفون خدمة العملاء؟,customer_service_ar › خدمة ما بعد البيع للشركات,1.1,False,,,,,,,,,,,,
+n05,unanswerable,False,كام عدد الموظفين في الشركة؟,hr_policy_ar › ساعات العمل والدوام,1.3,False,,,,,,,,,,,,
+n06,unanswerable,False,إيه سياسة العمل من خارج مصر؟,purchasing_policy_ar › نطاق السياسة,1.1,False,,,,,,,,,,,,
+n07,unanswerable,False,كام سعر نيل بوك برو 16؟,products_catalog_ar › أجهزة اللابتوب,1.2,False,,,,,,,,,,,,
+n08,unanswerable,False,إيه مدة الضمان على الطابعات؟,customer_service_ar › دورة الضمان,1.0,False,,,,,,,,,,,,
+n09,unanswerable,False,كام الحد الأقصى للسحب النقدي من ماكينة الشركة؟,purchasing_policy_ar › الغرامات والتأخير,1.1,False,,,,,,,,,,,,
+n10,unanswerable,False,إيه مواعيد القطار من القاهرة للإسكندرية؟,e_invoice_faq_ar › المواعيد الزمنية,1.0,False,,,,,,,,,,,,

@@ -60,6 +60,11 @@ class Settings:
     chunk_max_chars: int = 600
     chunk_overlap_sentences: int = 1
     max_context_chars: int = 4000
+    # Abstention gate. Off by default: on this corpus no lexical threshold
+    # separates "close but absent" questions from real ones, and the sweep in
+    # eval/abstention_curve.py shows the cost of turning it on.
+    abstain_coverage: float = 0.0
+    abstain_bm25: float = 0.0
     temperature: float = 0.1
     index_cache_dir: Path = PROJECT_ROOT / ".index"
 
@@ -92,6 +97,8 @@ class Settings:
             chunk_max_chars=_int(env, "CHUNK_MAX_CHARS", 600),
             chunk_overlap_sentences=_int(env, "CHUNK_OVERLAP_SENTENCES", 1),
             max_context_chars=_int(env, "MAX_CONTEXT_CHARS", 4000),
+            abstain_coverage=_float(env, "ABSTAIN_COVERAGE", 0.0),
+            abstain_bm25=_float(env, "ABSTAIN_BM25", 0.0),
             temperature=_float(env, "LLM_TEMPERATURE", 0.1),
             index_cache_dir=Path(env.get("INDEX_CACHE_DIR") or PROJECT_ROOT / ".index"),
         )

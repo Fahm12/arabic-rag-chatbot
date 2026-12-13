@@ -17,6 +17,12 @@ from .llm import (
 )
 
 
+ABSTAIN_TEXT = (
+    "لم أجد إجابة موثوقة في المستندات المتاحة. "
+    "جرّب صياغة السؤال بكلمات أخرى أو أضف المستند المناسب."
+)
+
+
 @dataclass
 class Source:
     """A citation shown under an answer."""
@@ -122,6 +128,16 @@ class RAGPipeline:
                 latency_ms=int((time.perf_counter() - started) * 1000),
             )
 
+        if self._should_abstain(question, hits):
+            return Answer(
+                question=question,
+                text=ABSTAIN_TEXT,
+                sources=sources,
+                provider=self._provider_name(),
+                note="abstained: the best passage covered too little of the question",
+                latency_ms=int((time.perf_counter() - started) * 1000),
+            )
+
         text, degraded, note = self._generate(question, hits)
         return Answer(
             question=question,
@@ -134,6 +150,22 @@ class RAGPipeline:
         )
 
     # -- internals ----------------------------------------------------------
+    def _should_abstain(self, question: str, hits: list[SearchHit]) -> bool:
+        """Refuse to answer when the best passage is a weak match.
+
+        Two signals can trigger a refusal: how much of the question's
+        vocabulary the passage covers, and the lexical BM25 score. Either one
+        set below its threshold refuses. Both thresholds default to 0, which
+        disables the gate, because ``eval/abstention_curve.py`` shows that every
+        threshold that catches an unanswerable question also refuses real ones
+        on this corpus.
+        """
+        top = hits[0]
+        coverage = self.extractive._coverage(question, top)
+        weak_coverage = self.settings.abstain_coverage > 0 and coverage < self.settings.abstain_coverage
+        weak_score = self.settings.abstain_bm25 > 0 and top.bm25_score < self.settings.abstain_bm25
+        return weak_coverage or weak_score
+
     def _provider_name(self) -> str:
         return getattr(self.provider, "name", "extractive") if self.provider else "extractive"
 

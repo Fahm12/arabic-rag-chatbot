@@ -26,6 +26,8 @@ SYSTEM_PROMPT = """أنت مساعد داخلي يجيب بالعربية الف
 4. كن مختصرًا: من جملتين إلى خمس جمل، بدون مقدمات ولا حشو.
 5. لو المستندات فيها أرقام أو تواريخ أو مبالغ، اذكرها كما هي بدون تقريب."""
 
+_BULLET_BREAK = re.compile(r"\s+-\s+")
+
 _NOT_FOUND = "لم أجد إجابة في المستندات المتاحة. جرّب صياغة السؤال بكلمات أخرى أو أضف المستند المناسب."
 
 
@@ -87,7 +89,7 @@ class ExtractiveAnswerer:
         if not hits:
             return _NOT_FOUND
         top = hits[0]
-        sentences = self._sentences(top.chunk.text)
+        sentences = self._select_sentences(question, hits)
         if not sentences:
             return _NOT_FOUND
 
@@ -103,14 +105,60 @@ class ExtractiveAnswerer:
             lines.append("")
 
         used = 0
-        for sentence in sentences[: self.MAX_SENTENCES]:
+        for sentence in sentences:
             if used + len(sentence) > self.MAX_CHARS and used:
                 break
-            lines.append(f"- {sentence}")
+            # Chunking packs sentences with spaces, so bullets lose their line
+            # breaks. Put them back for display; the text itself is unchanged.
+            lines.append("- " + _BULLET_BREAK.sub(chr(10) + "- ", sentence))
             used += len(sentence)
         lines.append("")
         lines.append("_(إجابة مستخرجة من النصوص مباشرة، بدون نموذج لغوي)_")
         return "\n".join(lines)
+
+    def _select_sentences(self, question: str, hits: list[SearchHit]) -> list[str]:
+        """Pick the passages that answer the question, from the whole top section.
+
+        Quoting only the first chunk loses a fact whenever a long section is
+        split in two: the question lands on chunk 1 and the number it asks for
+        lives in chunk 2. So every chunk of the winning section is a candidate,
+        passages are scored by how much of the question they cover, and the best
+        few are kept in their original reading order. The citation stays correct
+        because every candidate comes from that one section.
+
+        The unit is a whole line, not a sentence: in the product catalog each
+        bullet carries the product and its price, and cutting between them
+        produces answers like "السعر 2,300 جنيه" with no product attached.
+        """
+        top = hits[0]
+        section = (top.chunk.doc_id, top.chunk.heading)
+        candidates = [hit for hit in hits if (hit.chunk.doc_id, hit.chunk.heading) == section] or [top]
+
+        query_terms = set(tokenize(question))
+        scored: list[tuple[float, int, int, str]] = []
+        seen: set[str] = set()
+        for hit in candidates:
+            for position, sentence in enumerate(self._passages(hit.chunk.text)):
+                key = sentence.strip()
+                if key in seen:
+                    continue
+                seen.add(key)
+                terms = set(tokenize(sentence))
+                score = len(query_terms & terms) / len(query_terms) if query_terms else 0.0
+                scored.append((score, hit.chunk.index, position, sentence))
+
+        scored.sort(key=lambda item: (-item[0], item[1], item[2]))
+        chosen: list[tuple[int, int, str]] = []
+        used = 0
+        for _score, chunk_index, position, sentence in scored:
+            if len(chosen) >= self.MAX_SENTENCES:
+                break
+            if used + len(sentence) > self.MAX_CHARS and chosen:
+                continue
+            chosen.append((chunk_index, position, sentence))
+            used += len(sentence)
+        chosen.sort(key=lambda item: (item[0], item[1]))
+        return [sentence for _chunk, _position, sentence in chosen]
 
     @staticmethod
     def _coverage(question: str, hit: SearchHit) -> float:
@@ -120,6 +168,20 @@ class ExtractiveAnswerer:
             return 0.0
         passage_terms = set(tokenize(hit.chunk.retrieval_text))
         return len(query_terms & passage_terms) / len(query_terms)
+
+    @staticmethod
+    def _passages(text: str) -> list[str]:
+        """Bullets and lines as whole units; a very long line falls back to sentences."""
+        passages: list[str] = []
+        for line in text.splitlines():
+            line = re.sub(r"^\s*[-*•]\s*", "", line).strip()
+            if not line:
+                continue
+            if len(line) > 900:
+                passages.extend(ExtractiveAnswerer._sentences(line))
+            else:
+                passages.append(line)
+        return passages
 
     @staticmethod
     def _sentences(text: str) -> list[str]:

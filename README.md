@@ -2,7 +2,7 @@
 
 A retrieval-augmented question answering app for **Arabic company documents**. You ask a question in Arabic, it finds the right passage in the documents and answers from that passage only, with a citation to the section it came from.
 
-Built as a small, readable reference implementation: about 1,400 lines of Python including tests, no framework, and a retrieval core that runs on the standard library alone.
+Built as a small, readable reference implementation: about 2,900 lines of Python including tests and the evaluation suite, no framework, and a retrieval core that runs on the standard library alone.
 
 **العربية:** شرح المشروع بالعربي في نهاية هذا الملف ([اضغط هنا](#بالعربي)).
 
@@ -14,7 +14,8 @@ Built as a small, readable reference implementation: about 1,400 lines of Python
 - [Quickstart](#quickstart)
 - [Configuration](#configuration)
 - [Example questions and answers](#example-questions-and-answers)
-- [Results](#results)
+- [Evaluation](#evaluation)
+- [How to explain this in an interview](#how-to-explain-this-in-an-interview)
 - [Design decisions and trade-offs](#design-decisions-and-trade-offs)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
@@ -29,9 +30,9 @@ Built as a small, readable reference implementation: about 1,400 lines of Python
 - Indexes chunks twice: **TF-IDF vectors** (word unigrams, word bigrams, character trigrams) and **BM25** statistics.
 - Retrieves with **hybrid search**: both rankings are fused with Reciprocal Rank Fusion, so an exact product code and a paraphrased question both work.
 - Answers with a **pluggable provider**: OpenAI, a local Ollama model, or a built-in extractive mode that needs no model and no API key.
-- Ships a **Streamlit UI**, a **CLI**, a **test suite** and an **evaluation harness** with a 16-question golden set.
+- Ships a **Streamlit UI**, a **CLI**, a **test suite**, a **GitHub Actions pipeline** and an **evaluation suite**: 54 labelled questions, 10 questions the corpus cannot answer, three comparison sweeps, and the numbers written below.
 
-The demo corpus is two fictional documents in `data/`: an HR policy and a product catalog for a made-up company, so anyone can clone the repo and run it end to end.
+The demo corpus is five fictional documents in `data/`: an HR policy, a product catalog, a purchasing policy, a customer-support guide and an e-invoicing guide for a made-up company, so anyone can clone the repo and run it end to end.
 
 ## Why Arabic needs its own pipeline
 
@@ -143,6 +144,8 @@ Every setting is an environment variable, read from the process or from a local 
 | `CHUNK_MAX_CHARS` | `600` | Character budget per chunk |
 | `CHUNK_OVERLAP_SENTENCES` | `1` | Sentences repeated between chunks |
 | `MAX_CONTEXT_CHARS` | `4000` | Context budget sent to the model |
+| `ABSTAIN_COVERAGE` | `0.0` | Refuse when the best passage covers less of the question than this (0 disables) |
+| `ABSTAIN_BM25` | `0.0` | Refuse when the best passage scores below this BM25 value (0 disables) |
 | `DATA_DIR` | `data` | Folder with the documents |
 | `INDEX_CACHE_DIR` | `.index` | Where the index cache lives (safe to delete) |
 
@@ -150,43 +153,50 @@ The index is cached and keyed by a hash of the document contents plus the retrie
 
 ## Example questions and answers
 
-Real output from `python cli.py`, with `LLM_PROVIDER=extractive` (no API key):
+Real output from `python cli.py`, with `LLM_PROVIDER=extractive` (no API key). The source list is trimmed here; the CLI prints all four retrieved passages with their scores.
 
-**س: كام يوم إجازة سنوية؟**
-
-```
-حسب المستندات المتاحة:
-
-**الإجازة السنوية** [1]
-
-- رصيد الإجازة السنوية 21 يوم عمل لكل سنة خدمة كاملة.
-- يزيد الرصيد إلى 26 يوم عمل بعد إتمام 5 سنوات خدمة متصلة.
-- طلب الإجازة يُقدم قبل 10 أيام عمل على الأقل حتى تتم الموافقة والترتيب مع الفريق.
-- يُسمح بترحيل 5 أيام فقط للسنة التالية، وما زاد يُصرف بدلًا نقديًا في نهاية السنة.
-
-_(إجابة مستخرجة من النصوص مباشرة، بدون نموذج لغوي)_
-```
-
-**س: سعر نيل بوك برو 14 كام؟**
+**س: الضمان بتاع شاشة نيل فيو 27 كام شهر؟**
 
 ```
 حسب المستندات المتاحة:
-
-**أجهزة اللابتوب** [1]
-
-- نيل بوك برو 14، الكود NB-PRO-14: معالج Core i7، ذاكرة 16 جيجابايت، تخزين SSD بسعة 512 جيجابايت، شاشة 14 بوصة.
-- السعر 32,500 جنيه، والضمان 24 شهرًا.
-...
-```
-
-**س: عندكم شحن مجاني؟** (the documents do not say)
-
-```
-لم أجد في المستندات جزءًا يجيب على السؤال مباشرة. أقرب جزء موجود:
 
 **الشاشات والملحقات** [1]
-...
+
+- شاشة نيل فيو 27، الكود NV-27Q: دقة QHD، معدل تحديث 165 هرتز، منفذ USB-C بقدرة 65 واط. السعر 8,750 جنيه، والضمان 36 شهرًا.
+- شاشة نيل فيو 24، الكود NV-24F: دقة Full HD، معدل تحديث 100 هرتز. السعر 4,600 جنيه، والضمان 24 شهرًا.
+- راوتر نيل نت 6، الكود NR-AX6: دعم Wi-Fi 6، تغطية حتى 120 مترًا مربعًا، 4 منافذ شبكة. السعر 2,300 جنيه، والضمان 12 شهرًا.
+- قاعدة شحن نيل باور، الكود NP-65W: شاحن USB-C بقدرة 65 واط. السعر 950 جنيه، والضمان 12 شهرًا.
+
+_(إجابة مستخرجة من النصوص مباشرة، بدون نموذج لغوي)_
+
+المصادر:
+  [1] كتالوج منتجات وأسعار شركة النيل للتقنية › الشاشات والملحقات
 ```
+
+**س: إيه شروط السداد والخصم لو دفعت بدري؟**
+
+```
+حسب المستندات المتاحة:
+
+**شروط السداد** [1]
+
+- الشرط القياسي هو 30 يومًا من تاريخ الفاتورة. من يدفع خلال 10 أيام يحصل على خصم 2% من قيمة الفاتورة. الدفعة المقدمة لا تتجاوز 20% من قيمة أمر الشراء، ولا تُصرف إلا لمورد لديه أمر شراء معتمد، والباقي يُسدد بعد الاستلام.
+
+المصادر:
+  [1] سياسة المشتريات وإدارة الموردين — شركة النيل للتقنية › شروط السداد
+```
+
+**س: عندكم شحن مجاني؟** (a question the documents cannot answer, and a failure the evaluation counts)
+
+```
+حسب المستندات المتاحة:
+
+**الإلغاء والتعديل** [1]
+
+- يجوز تعديل أمر الشراء قبل الشحن بموافقة نفس مستوى الاعتماد الذي اعتمده أصلًا. بعد الشحن لا يُلغى الأمر إلا بموافقة مدير المشتريات والمدير المالي، وتُسجل أي تكلفة إلغاء على القسم الطالب.
+```
+
+That last one is the honest state of the system: the word `الشحن` is in the documents, so a lexical retriever finds a passage containing it and the answerer presents it as an answer. Nothing here is invented, and the citation is real, but the question was not answered. This is the behaviour the evaluation records as **0 of 10 unanswerable questions refused**, and it is why a verifier is first on the roadmap.
 
 Extractive mode quotes the best passage instead of inventing an answer, and labels a weak match as a weak match. With `LLM_PROVIDER=openai` or `ollama` the same retrieved passages go to a model with this system prompt (`rag/llm.py`):
 
@@ -199,35 +209,119 @@ Extractive mode quotes the best passage instead of inventing an answer, and labe
 3. لو الإجابة غير موجودة في المستندات، اكتب بالحرف: «المعلومة غير موجودة في المستندات المتاحة»...
 ```
 
-## Results
+## Evaluation
 
-`python eval/run_eval.py` runs 16 questions against the two demo documents. Each question names the document and section that should answer it, and the numbers come from the retrieval layer only, so a change in chunking or scoring shows up immediately.
+`eval/` measures three things with numbers: does retrieval find the right section, does the answer contain the right facts, and does the answer stay inside the text it cites.
 
-```
-chunks=17  questions=16
+**The question set** (`eval/questions.jsonl`) is 54 answerable questions across the five documents, plus 10 questions the corpus cannot answer. Every answerable question records the document, the section that must answer it, and the facts the answer has to contain (a number, a product code, a rule). `eval/dataset.py` checks that every gold section exists before any number is printed, so a label that drifts from the documents fails loudly instead of quietly scoring as a retrieval miss.
 
-id   rank  terms  question
-q01  1     ok     كام يوم إجازة سنوية؟
-q04  2     ok     لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟
-q10  1     ok     سعر نيل بوك برو 14 كام؟
-q11  1     ok     الضمان بتاع شاشة نيل فيو 27 كام شهر؟
-...
-
-hit@1          94%
-hit@3          100%
-MRR            0.969
-term coverage  100%
+```bash
+python eval/run_eval.py --json     # headline table + reports/eval_summary.json
+python eval/compare_chunking.py    # chunker and chunk-size sweep
+python eval/compare_retrievers.py  # vectors vs BM25 vs fusion weight
+python eval/abstention_curve.py    # what refusing to answer costs
+python eval/make_figures.py        # the two figures below
 ```
 
-`hit@1` is 15 of 16. The miss is `q04` (sick leave): the annual-leave section ranks first because the question shares `إجازة`, `يوم` and `بأجر` with it, while the sick-leave answer sits at rank 2 and is always inside the top-3 the app actually sends to the model. That is the honest state of a lexical retriever, and it is why the app retrieves 4 chunks, not 1.
+### Headline numbers
+
+| Metric | Value | What it measures |
+| --- | --- | --- |
+| hit@1 | 83% (45/54) | the gold section is the first result |
+| hit@3 | 96% (52/54) | the gold section is in the top three |
+| MRR | 0.898 | average 1/rank of the gold section |
+| recall@4 | 96% | share of the gold section's chunks inside the four retrieved |
+| precision@4 | 24% | share of the four retrieved chunks from the gold section (a section averages one chunk, so 25% is the ceiling) |
+| answer term coverage | 85% (46/54) | answers containing every gold fact |
+| citation accuracy | 83% (45/54) | answers citing the gold section |
+| answer sentences supported by the cited text | 100% | sentence-level grounding check |
+| numbers in answers that are absent from the cited text | 0 | hard hallucination check |
+| correct refusals on the 10 unanswerable questions | 0/10 | abstention behaviour |
+| median latency | 1.3 ms | retrieval plus answer, single process |
+
+Two numbers I would not hide: **0 of 10 unanswerable questions are refused**, and **9 of 54 answers miss a gold fact**.
+
+### Why the unanswerable questions are not refused
+
+The pipeline can refuse (`ABSTAIN_COVERAGE`), and the sweep shows why it ships off:
+
+| coverage threshold | unanswerable refused | answerable refused | wrong but answered |
+| --- | --- | --- | --- |
+| 0.0 (shipped) | 0/10 | 2 | 9 |
+| 0.3 | 2/10 | 3 | 9 |
+| 0.4 | 3/10 | 6 | 7 |
+| 0.5 | 3/10 | 10 | 5 |
+| 0.6 | 6/10 | 22 | 2 |
+
+Every threshold that catches an unanswerable question also refuses real ones: at 0.6 the pipeline refuses 6 of the 10 unanswerable questions and 22 of the 54 answerable ones. The reason is in the data. The unanswerable questions are near misses ("كام سعر نيل بوك برو 16؟" when the catalog has a Studio 16), so a lexical confidence score rates them as confidently as a real question. A lexical gate cannot separate "close but absent" from "present". Shipping one would trade wrong answers for refusals without knowing which costs more. What would work is a verifier that reads the passage and the question together, which is the next step and is listed in the roadmap instead of pretended.
+
+### Where the answers lose facts
+
+9 of 54, in four patterns:
+
+- **Sibling sections that share vocabulary.** `q01` (annual leave) retrieves the sick-leave section first, because both sections contain `إجازة`, `يوم` and `سنوي`. `q04` (sick leave) retrieves maternity leave. The right passage is at rank 2, so the four-chunk context the app sends still contains it, but the cited source is wrong and the answer quotes the wrong section.
+- **A new document outbidding an old one.** `q17` (are software products returnable) now retrieves the customer-support returns policy instead of the product catalog's, because both sections exist after the corpus grew from two documents to five.
+- **Questions phrased without the document's vocabulary.** `q13` ("what do I commit to if I take an expensive course") never says `تعهد` or `بقاء`, and `q22` ("can I pay in instalments") never says `تقسيط`. Both miss entirely.
+- **Time questions spread across sections.** `q46` and `q54` (e-invoicing deadlines) belong to `المواعيد الزمنية` and `الفاتورة المرتجعة والمرفوضة`, and the retriever lands one section off.
+
+### What the sweeps changed
+
+**Retriever weighting.** Equal-weight RRF, the textbook default, scored hit@1 80%. BM25 alone scored 83%. The vector branch was over-weighted, so the shipped weight is now 0.5: hit@1 83%, MRR 0.898. The gain is two questions out of 54, which is inside the noise of a set this size. It is a tie broken toward the simpler explanation, not a proven improvement.
+
+| ranking | hit@1 | hit@3 | MRR |
+| --- | --- | --- | --- |
+| vector only | 80% | 93% | 0.871 |
+| BM25 only | 83% | 96% | 0.900 |
+| RRF, vector weight 1.0 | 80% | 96% | 0.877 |
+| RRF, vector weight 0.75 | 83% | 96% | 0.895 |
+| **RRF, vector weight 0.5 (shipped)** | **83%** | **96%** | **0.898** |
+| RRF, vector weight 0.25 | 83% | 96% | 0.898 |
+
+![Retrieval quality by ranking strategy](docs/figures/retriever_comparison.png)
+
+**Chunking: a null result, reported as one.** This README used to claim that sentence-aware chunking beats fixed windows. On this corpus it does not:
+
+| chunker | max chars | chunks | hit@1 | MRR | term coverage |
+| --- | --- | --- | --- | --- | --- |
+| character windows | 250 | 58 | 85% | 0.907 | 85% |
+| character windows | 300 | 52 | 85% | 0.904 | 85% |
+| sentence-aware | 250 | 64 | 85% | 0.904 | 87% |
+| sentence-aware | 300 | 53 | 85% | 0.907 | 87% |
+| sentence-aware | 600 (shipped) | 43 | 83% | 0.898 | 85% |
+| sentence-aware | 1200 | 43 | 83% | 0.898 | 85% |
+
+Two things are true at once. Section length, not sentence boundaries, sets the chunk count here: the demo sections are three to five bullets long, so every budget from 450 characters up produces the same 43 chunks. And smaller chunks do slightly better than the shipped 600 (85% against 83%), because a tighter passage competes with fewer neighbours.
+
+The chunker still earns its place for different reasons: it never cuts a sentence, it keeps the heading with the passage (which is what makes a citation readable), and at a 150-character budget it degrades more gracefully than character windows at the same budget (80% against 83% hit@1, but with 111 chunks against 93). The honest summary is that on this corpus the choice of chunker moved retrieval by less than the choice of chunk size.
+
+![hit@1 and MRR by chunk budget](docs/figures/chunking_comparison.png)
+
+### What is not measured
+
+- The extractive answerer quotes text, so faithfulness is 100% by construction. The check exists to catch a model that drifts, not to praise the quoter.
+- One corpus, five documents, one language register. 96% hit@3 here is not a claim about a real document set.
+- Latency is one process on one machine with the index in memory.
+
+## How to explain this in an interview
+
+The short version, in words you can say out loud:
+
+- "I built a RAG system for Arabic company documents, then built the evaluation for it, because a demo that answers three questions well proves nothing."
+- "The test set is 54 questions, each with the section and the exact fact the answer has to contain, plus 10 questions the documents cannot answer, so I can measure wrong answers and refusals separately."
+- "Retrieval finds the right section first 83% of the time and in the top three 96%. I compared three ranking strategies and two chunkers. The chunker made no measurable difference on this corpus and I wrote that down instead of claiming a win."
+- "The interesting failure is that the system never refuses. I tried a confidence threshold and it refuses real questions as fast as unanswerable ones, because my unanswerable questions are near misses. The fix is a verifier model, not a better threshold."
+- "The answer layer checks every sentence against the text it cites, and every number against the source. That is the check that matters once a real model writes the answer instead of quoting it."
+
+If they ask what comes next: a multilingual dense embedder, a cross-encoder reranker on the fused candidates, and a verifier in front of the abstention decision. All three are measurable with the harness that already exists.
 
 ## Design decisions and trade-offs
 
 - **TF-IDF by default instead of a dense model.** A dense model gives better paraphrase matching, but it needs `torch`, a model download, and a GPU or patience. The built-in TF-IDF keeps the demo runnable with zero dependencies and makes retrieval behavior explainable in a code review. The embedder interface is one class, so `EMBEDDING_PROVIDER=sentence-transformers` swaps it in.
-- **Hybrid retrieval instead of one scorer.** Vector search handles wording changes, BM25 handles exact codes and amounts. RRF means the two do not need score calibration, which also makes swapping embedders safe.
-- **Sentence-aware chunking instead of fixed windows.** Fixed windows cut Arabic sentences and separate a fact from its subject. Packing whole sentences costs a slightly uneven chunk size and buys readable, citable passages.
+- **Hybrid retrieval instead of one scorer.** Vector search handles wording changes, BM25 handles exact codes and amounts. RRF means the two do not need score calibration, which also makes swapping embedders safe. The vector branch is weighted 0.5 rather than 1.0 because the sweep in `eval/compare_retrievers.py` showed equal weighting cost two questions on hit@1.
+- **Sentence-aware chunking instead of fixed windows.** Fixed windows cut Arabic sentences and separate a fact from its subject. Packing whole sentences costs a slightly uneven chunk size and buys readable, citable passages. It did not improve retrieval on this corpus (see [Evaluation](#evaluation)); it is kept for the citation quality, and the eval says so.
 - **Extractive fallback instead of a hard failure.** A demo that crashes without an API key is a demo nobody runs. The fallback quotes the best passage, keeps the citation, and says plainly that no model was involved.
 - **Context budget.** `MAX_CONTEXT_CHARS` trims the retrieved chunks before the prompt is built, so a long document cannot silently blow up the token bill.
+- **No abstention gate by default.** Refusing to answer is a product decision, not a tuning constant. The gate exists and the curve is measured, but every threshold that catches an unanswerable question on this corpus also refuses real ones, so it ships off until a verifier can make the call.
 
 ## Limitations
 
@@ -236,13 +330,14 @@ term coverage  100%
 - The chunker assumes markdown headings for section structure. Plain text still works but loses the heading signal.
 - Extractive mode quotes a passage, it does not compose an answer, and it can quote a whole section when the question is narrow.
 - Single-user demo: no auth, no per-document permissions, in-memory index, no streaming.
-- The evaluation set is 16 hand-written questions on a small synthetic corpus. It measures retrieval, not answer faithfulness.
+- The evaluation set is 54 hand-written questions plus 10 unanswerable ones on a small synthetic corpus. It measures retrieval, answer facts and citation correctness. Faithfulness is only meaningful once a model writes the answer instead of quoting it, and the check for it is in place but unexercised.
 
 ## Roadmap
 
 - PDF and DOCX loaders, plus Arabic OCR for scans.
 - Default to a multilingual dense embedder with a small cross-encoder reranker on top of the fused candidates.
-- Answer faithfulness checks: verify every cited sentence exists in the cited chunk.
+- A verifier in front of the abstention decision: score the passage against the question instead of scoring word overlap.
+- A cross-encoder reranker on the fused candidates, measured with the same harness.
 - Streaming responses and a FastAPI service next to the Streamlit app.
 - Per-document access control for real company use.
 
@@ -284,13 +379,26 @@ arabic-rag-chatbot/
 │   ├── index.py               vector search, BM25, RRF fusion, index cache
 │   ├── llm.py                 OpenAI, Ollama, extractive answerers
 │   └── pipeline.py            retrieval -> context -> answer facade
-├── data/
-│   ├── hr_policy_ar.md        fictional HR policy (demo corpus)
-│   └── products_catalog_ar.md fictional product catalog (demo corpus)
+├── data/                      five fictional documents (demo corpus)
+│   ├── hr_policy_ar.md        HR policy
+│   ├── products_catalog_ar.md product catalog and prices
+│   ├── purchasing_policy_ar.md purchasing and suppliers
+│   ├── customer_service_ar.md support, returns, warranty
+│   └── e_invoice_faq_ar.md    e-invoicing rules
 ├── eval/
-│   ├── questions.jsonl        16 golden questions with expected section
-│   └── run_eval.py            hit@1, hit@3, MRR, term coverage
-└── tests/                     37 tests: normalization, chunking, retrieval, pipeline
+│   ├── questions.jsonl        54 labelled questions + 10 unanswerable
+│   ├── dataset.py             loading and checking the labels
+│   ├── metrics.py             hit@k, MRR, recall, grounding, abstention
+│   ├── harness.py             shared index building for the sweeps
+│   ├── run_eval.py            the headline suite
+│   ├── compare_chunking.py    chunker and chunk-size sweep
+│   ├── compare_retrievers.py  vectors vs BM25 vs fusion weight
+│   ├── abstention_curve.py    refusals against wrong answers
+│   └── make_figures.py        the figures in this README
+├── reports/                   generated numbers (CSV + JSON, committed)
+├── docs/figures/              generated plots
+├── .github/workflows/ci.yml   tests + every sweep on each push
+└── tests/                     47 tests: normalization, chunking, retrieval, pipeline, metrics
 ```
 
 ## Tests
@@ -300,7 +408,9 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-37 tests cover the parts that break silently: Arabic normalization and stemming, sentence splitting (including decimal numbers and bullet lines), chunk budgets and overlap, heading attachment, index save/load and cache invalidation, retrieval accuracy on the demo corpus, citation numbering, the no-key fallback path, and unknown-provider errors.
+47 tests cover the parts that break silently: Arabic normalization and stemming, sentence splitting (including decimal numbers and bullet lines), chunk budgets and overlap, heading attachment, index save/load and cache invalidation, retrieval accuracy on the demo corpus, citation numbering, the no-key fallback path, unknown-provider errors, and every metric function the evaluation suite depends on (each one is checked on a hand-built example, so a change in the arithmetic cannot slip into a README number).
+
+`.github/workflows/ci.yml` runs the tests and all four evaluation scripts on every push and keeps the generated reports as build artifacts.
 
 ## License
 
@@ -345,7 +455,21 @@ python eval/run_eval.py
 
 ### نتائج التقييم
 
-16 سؤال على المستندين التجريبيين: `hit@1` = 94%، `hit@3` = 100%، و`MRR` = 0.969.
+54 سؤال على خمسة مستندات، و10 أسئلة المستندات مش قادرة تجاوب عليها:
+
+| المقياس | القيمة |
+| --- | --- |
+| `hit@1` | 83% (45 من 54) |
+| `hit@3` | 96% (52 من 54) |
+| `MRR` | 0.898 |
+| الإجابة فيها كل الأرقام المطلوبة | 85% (46 من 54) |
+| الإجابة بتستشهد بالقسم الصح | 83% (45 من 54) |
+| أرقام في الإجابة مش موجودة في النص المستشهد بيه | 0 |
+| رفض الإجابة على الأسئلة اللي ملهاش إجابة | 0 من 10 |
+
+الرقمين الأخيرين هما أهم حاجة في التقييم: النظام ما بيرفضش أي سؤال من العشرة اللي المستندات مش بتجاوب عليها، و9 إجابات من 54 بتفوّت رقم مطلوب. جرّبت حد ثقة يخلي النظام يرفض، ولقيت إن أي حد بيوقف أسئلة ملهاش إجابة بيوقف كمان أسئلة ليها إجابة بنفس المعدل تقريبًا، فسبته مقفول وكتبت المنحنى كامل في الـREADME بدل ما أختار رقم يبان حلو.
+
+الحل الحقيقي إن يبقى فيه موديل تحقق (verifier) يقرأ المقطع والسؤال مع بعض، وده مكتوب في الـroadmap.
 
 ### حدود المشروع
 

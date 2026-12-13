@@ -1,0 +1,7 @@
+retriever,questions,hit@1,hit@3,mrr
+vector only,54,0.796,0.926,0.871
+bm25 only,54,0.833,0.963,0.9
+rrf vector_weight=1.0,54,0.796,0.963,0.877
+rrf vector_weight=0.75,54,0.833,0.963,0.895
+rrf vector_weight=0.5,54,0.833,0.963,0.898
+rrf vector_weight=0.25,54,0.833,0.963,0.898

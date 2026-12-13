@@ -1,16 +1,64 @@
-{"id": "q01", "question": "كام يوم إجازة سنوية؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة السنوية", "expected_terms": ["21"]}
-{"id": "q02", "question": "هل ينفع أشتغل من البيت؟ وكم يوم في الشهر؟", "expected_doc": "hr_policy_ar", "expected_heading": "العمل عن بُعد", "expected_terms": ["8"]}
-{"id": "q03", "question": "ايه مواعيد الدوام وأيام الأسبوع؟", "expected_doc": "hr_policy_ar", "expected_heading": "ساعات العمل والدوام", "expected_terms": ["9:00", "5:30"]}
-{"id": "q04", "question": "لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة المرضية", "expected_terms": ["15", "48"]}
-{"id": "q05", "question": "كم مدة إجازة الوضع وإجازة الأبوة؟", "expected_doc": "hr_policy_ar", "expected_heading": "إجازة الوضع والأبوة", "expected_terms": ["120", "5"]}
-{"id": "q06", "question": "سقف الإقامة في القاهرة كام في الليلة؟", "expected_doc": "hr_policy_ar", "expected_heading": "المصروفات والسفر", "expected_terms": ["2500"]}
-{"id": "q07", "question": "ميزانية التدريب السنوية لكل موظف كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التدريب والتطوير", "expected_terms": ["15,000"]}
-{"id": "q08", "question": "مين مغطى في التأمين الصحي والحد السنوي كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التأمين الصحي", "expected_terms": ["150,000", "18"]}
-{"id": "q09", "question": "مدة الإشعار عند الاستقالة كام يوم؟", "expected_doc": "hr_policy_ar", "expected_heading": "الاستقالة وإنهاء الخدمة", "expected_terms": ["30"]}
-{"id": "q10", "question": "سعر نيل بوك برو 14 كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["32,500"]}
-{"id": "q11", "question": "الضمان بتاع شاشة نيل فيو 27 كام شهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["36"]}
-{"id": "q12", "question": "الكود بتاع راوتر نيل نت ايه؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["NR-AX6"]}
-{"id": "q13", "question": "هل البرامج والاشتراكات قابلة للإرجاع؟", "expected_doc": "products_catalog_ar", "expected_heading": "الضمان والإرجاع", "expected_terms": ["مفتاح التنشيط"]}
-{"id": "q14", "question": "الخصم على طلب 5 وحدات كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "الخصومات وطرق الدفع", "expected_terms": ["10%"]}
-{"id": "q15", "question": "الاستضافة السحابية بكام في الشهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "البرمجيات والخدمات", "expected_terms": ["1,500"]}
-{"id": "q16", "question": "كام ضمان لابتوب نيل بوك إير؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["12"]}
+{"id": "q01", "category": "hr", "question": "كام يوم إجازة سنوية؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة السنوية", "expected_terms": ["21"]}
+{"id": "q02", "category": "hr", "question": "هل ينفع أشتغل من البيت؟ وكم يوم في الشهر؟", "expected_doc": "hr_policy_ar", "expected_heading": "العمل عن بُعد", "expected_terms": ["8"]}
+{"id": "q03", "category": "hr", "question": "ايه مواعيد الدوام وأيام الأسبوع؟", "expected_doc": "hr_policy_ar", "expected_heading": "ساعات العمل والدوام", "expected_terms": ["9:00", "5:30"]}
+{"id": "q04", "category": "hr", "question": "لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة المرضية", "expected_terms": ["15", "48"]}
+{"id": "q05", "category": "hr", "question": "كم مدة إجازة الوضع وإجازة الأبوة؟", "expected_doc": "hr_policy_ar", "expected_heading": "إجازة الوضع والأبوة", "expected_terms": ["120", "5"]}
+{"id": "q06", "category": "hr", "question": "سقف الإقامة في القاهرة كام في الليلة؟", "expected_doc": "hr_policy_ar", "expected_heading": "المصروفات والسفر", "expected_terms": ["2500"]}
+{"id": "q07", "category": "hr", "question": "ميزانية التدريب السنوية لكل موظف كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التدريب والتطوير", "expected_terms": ["15,000"]}
+{"id": "q08", "category": "hr", "question": "مين مغطى في التأمين الصحي والحد السنوي كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التأمين الصحي", "expected_terms": ["150,000", "18"]}
+{"id": "q09", "category": "hr", "question": "مدة الإشعار عند الاستقالة كام يوم؟", "expected_doc": "hr_policy_ar", "expected_heading": "الاستقالة وإنهاء الخدمة", "expected_terms": ["30"]}
+{"id": "q10", "category": "hr", "question": "كل قد إيه بيتغير لابتوب العمل؟", "expected_doc": "hr_policy_ar", "expected_heading": "الأجهزة وأدوات العمل", "expected_terms": ["4"]}
+{"id": "q11", "category": "hr", "question": "بدل الإنترنت للموظف اللي بيشتغل من البيت كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "المصروفات والسفر", "expected_terms": ["400"]}
+{"id": "q12", "category": "hr", "question": "لو التأخير اتكرر ثلاث مرات في الشهر إيه اللي يحصل؟", "expected_doc": "hr_policy_ar", "expected_heading": "ساعات العمل والدوام", "expected_terms": ["نصف يوم"]}
+{"id": "q13", "category": "hr", "question": "لما أقدم على كورس غالي، لازم ألتزم بإيه؟", "expected_doc": "hr_policy_ar", "expected_heading": "التدريب والتطوير", "expected_terms": ["12 شهر"]}
+{"id": "q14", "category": "products", "question": "سعر نيل بوك برو 14 كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["32,500"]}
+{"id": "q15", "category": "products", "question": "الضمان بتاع شاشة نيل فيو 27 كام شهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["36"]}
+{"id": "q16", "category": "products", "question": "الكود بتاع راوتر نيل نت ايه؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["NR-AX6"]}
+{"id": "q17", "category": "products", "question": "هل البرامج والاشتراكات قابلة للإرجاع؟", "expected_doc": "products_catalog_ar", "expected_heading": "الضمان والإرجاع", "expected_terms": ["مفتاح التنشيط"]}
+{"id": "q18", "category": "products", "question": "الخصم على طلب 5 وحدات كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "الخصومات وطرق الدفع", "expected_terms": ["10%"]}
+{"id": "q19", "category": "products", "question": "الاستضافة السحابية بكام في الشهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "البرمجيات والخدمات", "expected_terms": ["1,500"]}
+{"id": "q20", "category": "products", "question": "كام ضمان لابتوب نيل بوك إير؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["12"]}
+{"id": "q21", "category": "products", "question": "إيه مواصفات نيل بوك ستوديو 16 وسعره؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["54,000", "32"]}
+{"id": "q22", "category": "products", "question": "ينفع أقسط الجهاز؟ وكام شهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "الخصومات وطرق الدفع", "expected_terms": ["12 شهر"]}
+{"id": "q23", "category": "products", "question": "الاستبدال متاح خلال قد إيه في حالة عيب صناعة؟", "expected_doc": "products_catalog_ar", "expected_heading": "الضمان والإرجاع", "expected_terms": ["30"]}
+{"id": "q24", "category": "purchasing", "question": "مين اللي يعتمد طلب شراء بـ 300 ألف جنيه؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "حدود الاعتماد المالي", "expected_terms": ["المدير المالي"]}
+{"id": "q25", "category": "purchasing", "question": "لو الطلب فوق 500 ألف، مين يعتمده؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "حدود الاعتماد المالي", "expected_terms": ["لجنة المشتريات"]}
+{"id": "q26", "category": "purchasing", "question": "كام عرض سعر لازم أطلب فوق 25 ألف؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "دورة الشراء", "expected_terms": ["ثلاثة"]}
+{"id": "q27", "category": "purchasing", "question": "إيه هي المطابقة الثلاثية قبل السداد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "دورة الشراء", "expected_terms": ["أمر الشراء", "إذن الاستلام", "الفاتورة"]}
+{"id": "q28", "category": "purchasing", "question": "إيه المستندات المطلوبة لتأهيل مورد جديد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "تأهيل الموردين", "expected_terms": ["السجل التجاري", "البطاقة الضريبية"]}
+{"id": "q29", "category": "purchasing", "question": "إيه شروط السداد والخصم لو دفعت بدري؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "شروط السداد", "expected_terms": ["30 يوم", "خصم 2"]}
+{"id": "q30", "category": "purchasing", "question": "إيه أوزان تقييم المورد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "تقييم الموردين", "expected_terms": ["الجودة", "40"]}
+{"id": "q31", "category": "purchasing", "question": "كام غرامة التأخير في الأسبوع؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "الغرامات والتأخير", "expected_terms": ["أسبوع تأخير", "أقصى 5"]}
+{"id": "q32", "category": "purchasing", "question": "ينفع أقبل هدية من مورد؟ وإيه الحد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "الهدايا وتعارض المصالح", "expected_terms": ["500"]}
+{"id": "q33", "category": "purchasing", "question": "مين يوافق على إلغاء أمر شراء بعد الشحن؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "الإلغاء والتعديل", "expected_terms": ["مدير المشتريات", "المدير المالي"]}
+{"id": "q34", "category": "purchasing", "question": "إيه اللي لازم يكون في فاتورة المورد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "الفاتورة والمستندات", "expected_terms": ["رقم أمر الشراء", "رقم التسجيل الضريبي"]}
+{"id": "q35", "category": "purchasing", "question": "إيه أقصى دفعة مقدمة للمورد؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "شروط السداد", "expected_terms": ["الدفعة المقدمة", "20"]}
+{"id": "q36", "category": "purchasing", "question": "ينفع نقسم الطلب لطلبات أصغر؟", "expected_doc": "purchasing_policy_ar", "expected_heading": "حدود الاعتماد المالي", "expected_terms": ["تجزئة"]}
+{"id": "q37", "category": "service", "question": "وقت الرد على واتساب قد إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "قنوات الدعم وأوقات الاستجابة", "expected_terms": ["ساعتين"]}
+{"id": "q38", "category": "service", "question": "لو الشكوى ما اتحلتش في 4 ساعات يحصل إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "مستويات التصعيد", "expected_terms": ["المستوى الثاني"]}
+{"id": "q39", "category": "service", "question": "لو فتحت الصندوق واستخدمت الجهاز، أقدر أرجعه خلال قد إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "سياسة الإرجاع والاستبدال", "expected_terms": ["7 أيام"]}
+{"id": "q40", "category": "service", "question": "مدة الإصلاح في مركز الصيانة قد إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "دورة الضمان", "expected_terms": ["5 أيام عمل"]}
+{"id": "q41", "category": "service", "question": "بيتم الرد على الشكوى وإغلاقها خلال قد إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "التعامل مع الشكاوى", "expected_terms": ["48", "10 أيام"]}
+{"id": "q42", "category": "service", "question": "العقد السنوي للشركات بيشمل إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "خدمة ما بعد البيع للشركات", "expected_terms": ["4 ساعات", "50"]}
+{"id": "q43", "category": "service", "question": "الحد الأدنى لرضا العميل CSAT كام؟", "expected_doc": "customer_service_ar", "expected_heading": "مؤشرات الأداء", "expected_terms": ["85"]}
+{"id": "q44", "category": "service", "question": "لو الإصلاح اتأخر أكتر من 5 أيام عمل، العميل له إيه؟", "expected_doc": "customer_service_ar", "expected_heading": "تعويض العميل", "expected_terms": ["جهاز بديل"]}
+{"id": "q45", "category": "service", "question": "لو نفس العطل اتكرر ثلاث مرات في الضمان؟", "expected_doc": "customer_service_ar", "expected_heading": "تعويض العميل", "expected_terms": ["ثلاث مرات", "جديد"]}
+{"id": "q46", "category": "e_invoice", "question": "الفاتورة لازم تتبعت للمصلحة خلال قد إيه؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "المواعيد الزمنية", "expected_terms": ["72"]}
+{"id": "q47", "category": "e_invoice", "question": "الفاتورة تتطلع خلال قد إيه من البيع؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "المواعيد الزمنية", "expected_terms": ["24"]}
+{"id": "q48", "category": "e_invoice", "question": "إيه البيانات الإلزامية في الفاتورة الإلكترونية؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "بيانات الفاتورة الإلزامية", "expected_terms": ["كود النشاط", "رقم التسجيل الضريبي"]}
+{"id": "q49", "category": "e_invoice", "question": "إيه أشهر أخطاء ترفض الفاتورة؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الأخطاء الشائعة", "expected_terms": ["وحدة قياس"]}
+{"id": "q50", "category": "e_invoice", "question": "الإشعار الدائن لازم يشير لإيه؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الإشعارات الدائنة والمدينة", "expected_terms": ["الفاتورة الأصلية"]}
+{"id": "q51", "category": "e_invoice", "question": "مدة حفظ المستندات كام سنة؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الحفظ والأرشفة", "expected_terms": ["5 سنوات"]}
+{"id": "q52", "category": "e_invoice", "question": "ينفع أعدل فاتورة صادرة؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الإشعارات الدائنة والمدينة", "expected_terms": ["إشعار جديد"]}
+{"id": "q53", "category": "e_invoice", "question": "الفاتورة الورقية ليها قيمة ضريبية بعد التسجيل؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الفاتورة الورقية", "expected_terms": ["نسخة"]}
+{"id": "q54", "category": "e_invoice", "question": "لو المستند اترفض من المنظومة أعمل إيه وفي خلال قد إيه؟", "expected_doc": "e_invoice_faq_ar", "expected_heading": "الفاتورة المرتجعة والمرفوضة", "expected_terms": ["48 ساعة"]}
+{"id": "n01", "category": "unanswerable", "answerable": false, "question": "إيه مواعيد عمل فرع الإسكندرية؟"}
+{"id": "n02", "category": "unanswerable", "answerable": false, "question": "كام نسبة الضريبة على أرباح الشركات في مصر؟"}
+{"id": "n03", "category": "unanswerable", "answerable": false, "question": "مين المدير التنفيذي للشركة؟"}
+{"id": "n04", "category": "unanswerable", "answerable": false, "question": "إيه رقم تليفون خدمة العملاء؟"}
+{"id": "n05", "category": "unanswerable", "answerable": false, "question": "كام عدد الموظفين في الشركة؟"}
+{"id": "n06", "category": "unanswerable", "answerable": false, "question": "إيه سياسة العمل من خارج مصر؟"}
+{"id": "n07", "category": "unanswerable", "answerable": false, "question": "كام سعر نيل بوك برو 16؟"}
+{"id": "n08", "category": "unanswerable", "answerable": false, "question": "إيه مدة الضمان على الطابعات؟"}
+{"id": "n09", "category": "unanswerable", "answerable": false, "question": "كام الحد الأقصى للسحب النقدي من ماكينة الشركة؟"}
+{"id": "n10", "category": "unanswerable", "answerable": false, "question": "إيه مواعيد القطار من القاهرة للإسكندرية؟"}
