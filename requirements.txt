@@ -1,0 +1,3 @@
+# The retrieval core (rag/) needs nothing but the Python standard library.
+# Streamlit is only needed for the web UI in app.py.
+streamlit>=1.32

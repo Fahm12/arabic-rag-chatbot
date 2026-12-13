@@ -1,0 +1,16 @@
+{"id": "q01", "question": "كام يوم إجازة سنوية؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة السنوية", "expected_terms": ["21"]}
+{"id": "q02", "question": "هل ينفع أشتغل من البيت؟ وكم يوم في الشهر؟", "expected_doc": "hr_policy_ar", "expected_heading": "العمل عن بُعد", "expected_terms": ["8"]}
+{"id": "q03", "question": "ايه مواعيد الدوام وأيام الأسبوع؟", "expected_doc": "hr_policy_ar", "expected_heading": "ساعات العمل والدوام", "expected_terms": ["9:00", "5:30"]}
+{"id": "q04", "question": "لو مرضت، كام يوم بأجر كامل وإيه المطلوب مني؟", "expected_doc": "hr_policy_ar", "expected_heading": "الإجازة المرضية", "expected_terms": ["15", "48"]}
+{"id": "q05", "question": "كم مدة إجازة الوضع وإجازة الأبوة؟", "expected_doc": "hr_policy_ar", "expected_heading": "إجازة الوضع والأبوة", "expected_terms": ["120", "5"]}
+{"id": "q06", "question": "سقف الإقامة في القاهرة كام في الليلة؟", "expected_doc": "hr_policy_ar", "expected_heading": "المصروفات والسفر", "expected_terms": ["2500"]}
+{"id": "q07", "question": "ميزانية التدريب السنوية لكل موظف كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التدريب والتطوير", "expected_terms": ["15,000"]}
+{"id": "q08", "question": "مين مغطى في التأمين الصحي والحد السنوي كام؟", "expected_doc": "hr_policy_ar", "expected_heading": "التأمين الصحي", "expected_terms": ["150,000", "18"]}
+{"id": "q09", "question": "مدة الإشعار عند الاستقالة كام يوم؟", "expected_doc": "hr_policy_ar", "expected_heading": "الاستقالة وإنهاء الخدمة", "expected_terms": ["30"]}
+{"id": "q10", "question": "سعر نيل بوك برو 14 كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["32,500"]}
+{"id": "q11", "question": "الضمان بتاع شاشة نيل فيو 27 كام شهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["36"]}
+{"id": "q12", "question": "الكود بتاع راوتر نيل نت ايه؟", "expected_doc": "products_catalog_ar", "expected_heading": "الشاشات والملحقات", "expected_terms": ["NR-AX6"]}
+{"id": "q13", "question": "هل البرامج والاشتراكات قابلة للإرجاع؟", "expected_doc": "products_catalog_ar", "expected_heading": "الضمان والإرجاع", "expected_terms": ["مفتاح التنشيط"]}
+{"id": "q14", "question": "الخصم على طلب 5 وحدات كام؟", "expected_doc": "products_catalog_ar", "expected_heading": "الخصومات وطرق الدفع", "expected_terms": ["10%"]}
+{"id": "q15", "question": "الاستضافة السحابية بكام في الشهر؟", "expected_doc": "products_catalog_ar", "expected_heading": "البرمجيات والخدمات", "expected_terms": ["1,500"]}
+{"id": "q16", "question": "كام ضمان لابتوب نيل بوك إير؟", "expected_doc": "products_catalog_ar", "expected_heading": "أجهزة اللابتوب", "expected_terms": ["12"]}
